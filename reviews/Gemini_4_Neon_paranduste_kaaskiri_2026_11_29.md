@@ -1,0 +1,8 @@
+Täpsed parandusjuhised kõigi 20 stressitestis tuvastatud probleemi kohta — koos kopeerimiskõlblike briti inglise keeles asenduslõikude (a), täpsete asukohtade ja lisatavate/eemaldatavate tõenditega (b) — on koostatud dokumenti emse_parandusjuhised.md.
+
+Enne käsikirja muutmist ajakirja _Empirical Software Engineering_ (EMSE) jaoks on vaja teha **neli sisulist otsust**, millest sõltub täpne lõplik sõnastus:
+
+1. **Tabeli 7 saatus (punkt 1.5):** Kas soovite verifitseerimatu Tabeli 7 põhitekstist eemaldada (kiireim viis EMSE retsensentide kriitika vältimiseks) või vaadata testihulga 76 valepositiivi ja 63 valenegatiivi uuesti läbi ning avaldada juhtumipõhise adjudication.csv faili replikatsiooniarhiivis?
+2. **Deterministlik baasvõrdlus ja ID Required lahtilöömine (punkt 2.7):** Kas lisate testihulgale (502 faili, 0 \$ API-kulu) lihtsa AST-/regex-põhise baasvõrdluse kahele domineerivale klassile (_Implicit Columns_ ja id-nimereegel _ID Required_ klassis) — see tõstaks artikli kaalu EMSE-s oluliselt — või piirdute baasvõrdluse puudumise selge piiritlemisega?
+3. **Sõltumatu teine hindaja (punkt 2.5):** Kas kaasautor või kolleeg jõuab enne esitamist pimesi anoteerida väikese alamvalimi (nt 50–60 faili) tegeliku _inter-rater agreement_'i saamiseks, või piirdute olemasoleva 128 faili kordusmärgendamise klassipõhise lahtikirjutamisega?
+4. **Arvutused külmutatud arhiivist (0 \$ API-kulu):** Punktides **1.2**, **1.3**, **1.7**, **2.1** ja **2.3** on mõned kohahoidjad (nt org.jooq vs. ainult tables-failide osakaal, 240 000 tähemärgi kärpimiste täpne arv, kõik 16 valideerimiskombinatsiooni ümberarvutatuna üks-ühele sobitusega), mida saab skriptiga kohe olemasolevatest arhiivifailidest välja arvutada.
