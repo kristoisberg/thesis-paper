@@ -3,6 +3,7 @@ LATEXMK = docker run --rm \
 	--user "$$(id -u):$$(id -g)" \
 	-e HOME=/tmp \
 	-e TEXINPUTS=/work/template: \
+	-e BSTINPUTS=/work/template: \
 	-v "$(CURDIR):/work" \
 	-w /work/paper \
 	--entrypoint /opt/texlive/bin/latexmk \
