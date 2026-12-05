@@ -1,5 +1,5 @@
 \RequirePackage{fix-cm}
-\documentclass[smallextended,natbib]{../template/svjour3}
+\documentclass[smallextended,natbib]{svjour3}
 
 \smartqed
 
@@ -44,6 +44,13 @@
   reset-text-shape=false
 }
 \renewcommand\theadfont{\bfseries}
+
+\sisetup{
+  group-separator = {,},
+  group-minimum-digits = 4,
+  group-digits = integer
+}
+\raggedbottom
 
 \begin{document}
 
@@ -97,7 +104,7 @@ The \href{https://github.com/kristoisberg/thesis-paper/tree/80a9898da632ee43e81c
 \subsection*{Ethics approval and consent to participate}
 This study analysed publicly available source code and did not recruit human participants. Ethics approval and participant consent were not applicable.
 
-\bibliographystyle{../template/spbasic}
+\bibliographystyle{spbasic}
 \bibliography{references}
 
 \end{document}
