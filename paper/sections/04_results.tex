@@ -130,13 +130,13 @@ A \num{10000}-replicate project-cluster bootstrap placed micro precision between
 
 \subsection{RQ2: How are the detector's flags distributed across the seven SQL antipatterns, eligible files, and repositories in the 602-repository corpus?}\label{sec:rq2CorpusFlags}
 
-The corpus source frame contains \num{17988} relevant file occurrences in \num{602} repositories, and the detector produced \num{15931} positive flags. Analysis time summed across the repositories was \num{12391} seconds. At least one retained class was flagged in \num{7653} files, or \qty{42.5}{\percent}, and \num{601} repositories, or \qty{99.8}{\percent}.
+The corpus frame contains \num{17988} selected file occurrences in \num{602} repositories, with \num{15931} recorded flags. Analysis time summed across the repositories was \num{12391} seconds. At least one retained class was flagged in \num{7653} files, or \qty{42.5}{\percent}, and \num{601} repositories, or \qty{99.8}{\percent}.
 
 \begin{table}[H]
     \centering
     \scriptsize
     \setlength{\tabcolsep}{2pt}
-    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files and A the \num{10762} application/query files; All contains \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. The two Fear of the Unknown repository counts overlap in two repositories. Repetition is flags per flagged file. Pooled and repository-equal densities are flags per 100 eligible files; the latter gives each eligible repository equal weight and includes zero-flag repositories.}
+    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files and A the \num{10762} application/query files; All contains \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. The two Fear of the Unknown repository counts overlap in two repositories. Repetition is flags per flagged file. Density counts recorded flags per 100 eligible files. Repository-equal density weights each eligible repository equally, including those with zero recorded flags. Each source role has \num{601} eligible repositories.}
     \label{tab:corpusFlags}
     \begin{tabular}{lrrrrr}
         \hline
@@ -184,11 +184,11 @@ The same breadth and repetition pattern holds outside the annotated sample (Tabl
 
 The remaining repositories had higher pooled density across all classes. Generated schema accounted for \qty{42.5}{\percent} of their eligible files, compared with \qty{22.9}{\percent} in the annotated sample. Generated-schema density was slightly lower outside the sample (\num{110.79} versus \num{118.31} flags per 100 files), while application/query density was higher (\num{78.03} versus \num{47.58}). Both the file mix and the higher density within application/query files contribute to the pooled difference.
 
-Across all repositories, pooled density is \num{88.56} flags per 100 relevant files. The repository-equal mean is \num{93.63}, and the median is \num{83.46}, with an interquartile interval of \numrange{51.28}{120.00}. Raw flag count correlates with relevant-file count at Spearman $\rho=\num{0.778}$. Large repositories contain \qty{43.8}{\percent} of relevant files and \qty{39.8}{\percent} of flags. Their broad density is \num{80.50}, below the small- and medium-repository densities of \num{93.19} and \num{96.65}.
+Across all repositories, pooled density is \num{88.56} flags per 100 relevant files. The repository-equal mean is \num{93.63}, and the median is \num{83.46}, with an interquartile interval of \numrange{51.28}{120.00}. Raw flag count correlates with relevant-file count at Spearman $\rho=\num{0.778}$. Large repositories contain \qty{43.8}{\percent} of relevant files and \qty{39.8}{\percent} of flags. Their pooled density was \num{80.50} recorded flags per 100 selected files, compared with \num{93.19} in small repositories and \num{96.65} in medium repositories. The run did not retain per-file completion or truncation records, so their effect on these differences is unknown.
 
 Repository size therefore explains part of the raw concentration. The 61 highest-count repositories contain \qty{59.1}{\percent} of all flags and \qtyrange{48.1}{49.6}{\percent} of relevant files across the three-way cutoff tie. Their density is \numrange{1.47}{1.56} times that of the remaining repositories. High-count repositories combine greater file volume with higher density, while the large stratum as a whole has the lowest pooled density.
 
-Table~\ref{tab:exactContentSensitivity} separates the duplicate-file accounting from the alternative event counts. Eight groups of byte-identical files have inconsistent sets of detector events. These groups share target-file content. The requests could still differ in attached key context or other inputs. We therefore compare the union of class-and-span events across copies with counts obtained by selecting one physical representative per group.
+Table~\ref{tab:exactContentSensitivity} separates the duplicate-file accounting from the alternative event counts. Eight groups of byte-identical files had differing sets of detector events. In three of those groups, at least one copy had zero recorded flags. Request completion for those copies is unknown. The requests could also differ in attached key context or other inputs. We therefore compare the union of class-and-span events across copies with counts obtained by selecting one physical representative per group.
 
 \begin{table}[tbp]
     \centering
@@ -215,7 +215,7 @@ The class-distribution findings persist under both counting procedures. ID Requi
 
 \subsubsection{Exploratory source-fragment strata}\label{sec:fragmentStrata}
 
-Table~\ref{tab:apiManifestations} groups recurring source-fragment patterns among Implicit Columns and Poor Man's Search Engine flags. The two leading Implicit Columns patterns both selected all fields from a table. Together, they contained \num{5227} of \num{7289} flags, or \qty{71.7}{\percent}. Explicit field-array and asterisk patterns contributed a further \num{945} flags, or \qty{13.0}{\percent}. Named recurring categories accounted for \qty{94.1}{\percent} of the class flags.
+Table~\ref{tab:apiManifestations} groups fragments as returned by the detector. After whitespace normalisation, \num{170} of \num{7289} Implicit Columns fragments and \num{17} of \num{583} Poor Man's Search Engine fragments were neither identical to nor fully contained within the reported source span. The two leading Implicit Columns patterns both selected all fields from a table. Together, they contained \num{5227} of \num{7289} flags, or \qty{71.7}{\percent}. Explicit field-array and asterisk patterns contributed a further \num{945} flags, or \qty{13.0}{\percent}. Named recurring categories accounted for \qty{94.1}{\percent} of the class flags.
 
 For Poor Man's Search Engine, fragments matching \texttt{like(} contained \num{273} of \num{583} flags, or \qty{46.8}{\percent}. The next three patterns matched case-insensitive or contains-style method names. These four categories contained \num{517} flags, or \qty{88.7}{\percent}. Named recurring categories accounted for \qty{93.7}{\percent}.
 
