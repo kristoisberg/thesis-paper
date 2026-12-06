@@ -1,0 +1,5 @@
+frame,role,eligible_files,flagged_files,flags,breadth_percent,flags_per_100_eligible_files
+primary,application/query source,10762,2761,7888,25.655083,73.294927
+primary,all selected files,17988,7653,15931,42.545030,88.564599
+org.jooq,application/query source,7221,2472,7208,34.233486,99.819970
+org.jooq,all selected files,14447,7364,15251,50.972520,105.565169
