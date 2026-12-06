@@ -8,7 +8,7 @@ For schema-level Fear of the Unknown, a nullable declaration with a non-NULL def
 
 The primary matching rule treats class-labelled line spans as events and requires one-to-one overlap at intersection over union \num{0.50}. It captures class, occurrence count, and approximate localisation, but may count grouping differences as errors even when the detector identifies the same problematic code. True negatives are undefined, and the threshold analysis tests robustness only to the chosen span boundary.
 
-The corpus measures use role-eligible files as denominators. An application file may contain no eligible projection or search predicate. The exploratory categories classify returned fragments without resolving call targets. Estimating antipattern prevalence or API risk would require an independent audit with API-opportunity denominators.
+The corpus measures use role-eligible files as denominators. The substring filter can admit application files unrelated to jOOQ. Even files that use jOOQ may contain no eligible projection or search predicate. The exploratory categories classify returned fragments without resolving call targets. Estimating antipattern prevalence or API risk would require an independent audit with API-opportunity denominators.
 
 The exact-content sensitivity identifies byte-identical files by SHA-256. Modified clones can still receive repeated weight, and repositories may share related code whose bytes differ. The unchanged exact-content results bound the effect of exact copies alone.
 

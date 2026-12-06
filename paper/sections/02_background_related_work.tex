@@ -30,16 +30,16 @@ The detector experiments retain seven classes. Table~\ref{tab:evaluatedAntipatte
     A generated table class, excluding views, defines a primary-key column named exactly \texttt{id}, ignoring case, or uses a synthetic primary key despite a suitable natural or compound unique key \nobreakcite[Ch. 4]{karwin2023sql}. The naming condition alone suffices. Key suitability requires application-level review. \\
 
     Keyless Entry &
-    A generated table class, excluding views, contains a column interpreted as referring to another table but lacks a foreign-key constraint, provided a suitable referenced primary or unique key exists \nobreakcite[Ch. 5]{karwin2023sql}. \\
+    A generated table class, excluding views, contains a column interpreted as referring to the same or another table but lacks a foreign-key constraint, provided a suitable referenced primary or unique key exists \nobreakcite[Ch. 5]{karwin2023sql}. \\
 
     Rounding Errors &
-    A schema stores an exact fractional quantity in \texttt{FLOAT} or \texttt{REAL} rather than \texttt{DECIMAL} or \texttt{NUMERIC} \nobreakcite[Ch. 10]{karwin2023sql}. \\
+    A schema stores a quantity in an approximate type such as \texttt{FLOAT}, \texttt{DOUBLE}, or \texttt{REAL} where an exact type such as \texttt{DECIMAL} or \texttt{NUMERIC} would suffice \nobreakcite[Ch. 10]{karwin2023sql}. The annotation criterion exempts quantities requiring the extended range of floating-point types. \\
 
     31 Flavors &
     A column encodes a fixed allowed-value list with a \texttt{CHECK} constraint or \texttt{ENUM} instead of a lookup table \nobreakcite[Ch. 11]{karwin2023sql}. Numeric ranges encoding discrete business categories are included. Ordinary validity ranges and emptiness checks are excluded. \\
 
     Fear of the Unknown &
-    A schema uses a semantically meaningless sentinel for missing data, or a nullable column has a non-NULL default or business logic that treats it as non-null. Query occurrences involve null-unsafe logic applied to a nullable database column. Java-only null handling and query values supplied from Java are excluded \nobreakcite[Ch. 14]{karwin2023sql}. \\
+    A schema uses a semantically meaningless sentinel for missing data, or business logic treats a nullable column as non-null. The study's screening rule also includes nullable columns with a non-NULL default. Query occurrences involve null-unsafe logic applied to a nullable database column. Java-only null handling and query values supplied from Java are excluded \nobreakcite[Ch. 14]{karwin2023sql}. \\
 
     Poor Man's Search Engine &
     A jOOQ \texttt{SELECT} uses \texttt{LIKE}, \texttt{ILIKE}, or substring methods such as \texttt{contains} and \texttt{containsIgnoreCase} for full-text-style matching in a \texttt{WHERE} condition \nobreakcite[Ch. 17]{karwin2023sql}. Unresolved wildcard behaviour is included conservatively. Prefix searches are excluded. \\
