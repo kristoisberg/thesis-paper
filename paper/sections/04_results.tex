@@ -28,11 +28,11 @@ We selected Claude Opus 4.5 with Zero-Shot prompts, reasoning disabled, and temp
 
 \subsection{RQ1: What occurrence-level agreement does the detector achieve on held-out jOOQ projects?}\label{sec:rq1Agreement}
 
-In one run, the detector returned \num{536} predictions from \num{502} relevant files in the \num{20}-repository test partition. The original reference contained \num{523} spans. At the prespecified intersection-over-union threshold of \num{0.50}, the one-to-one matching procedure yielded \num{460} true positives, \num{76} false positives, and \num{63} false negatives. The corresponding micro precision, recall, and F1-score were \num{0.858}, \num{0.880}, and \num{0.869}.
+In one run, the detector returned \num{536} predictions from \num{502} relevant files in the \num{20}-repository test partition. The original reference contained \num{523} spans. At the prespecified intersection-over-union threshold of \num{0.50}, the one-to-one matching procedure yielded \num{460} true positives, \num{76} false positives, and \num{63} false negatives. The corresponding micro precision, recall, and F1-score were \num{0.86}, \num{0.88}, and \num{0.87}.
 
 Two of the \num{63} false negatives were ID Required references outside the selected test files. The path filter excluded a MySQL table whose primary-key column was named \texttt{id}. The other reference pointed to a generated Java file that was absent from the source snapshot. Restricting the comparison to selected files gives ID Required recall of $89/103$ and pooled micro F1 of $920/1057$, compared with $920/1059$ in the primary evaluation.
 
-Table~\ref{tab:toolDetections} shows that the aggregate result masks substantial class differences. F1-scores ranged from \num{0.481} for Fear of the Unknown to \num{0.974} for 31 Flavors. Implicit Columns, 31 Flavors, and Rounding Errors each exceeded \num{0.89}, whereas Keyless Entry, Fear of the Unknown, and Poor Man's Search Engine remained below \num{0.70}. The macro precision, recall, and F1-score were \num{0.797}, \num{0.813}, and \num{0.793}; the reference-support-weighted values were \num{0.885}, \num{0.880}, and \num{0.877}. These aggregates reinforce the need to interpret each corpus flag class in light of its own held-out agreement. The \num{39} references for 31 Flavors came from one test repository, and the \num{16} for Rounding Errors came from two. Their high F1 scores therefore describe agreement on a small number of projects.
+Table~\ref{tab:toolDetections} shows that the aggregate result masks substantial class differences. F1-scores ranged from \num{0.48} for Fear of the Unknown to \num{0.97} for 31 Flavors. Keyless Entry and Poor Man's Search Engine also had F1 below \num{0.70}. The macro precision, recall, and F1-score were \num{0.80}, \num{0.81}, and \num{0.79}; the reference-support-weighted values were \num{0.88}, \num{0.88}, and \num{0.88}. These aggregates reinforce the need to interpret each corpus flag class in light of its own held-out agreement. The \num{39} references for 31 Flavors came from one test repository, and the \num{16} for Rounding Errors came from two. Their high F1 scores therefore describe agreement on a small number of projects.
 
 \begin{table}[H]
     \centering
@@ -44,14 +44,14 @@ Table~\ref{tab:toolDetections} shows that the aggregate result masks substantial
         \hline
         \textbf{Antipattern} & \makecell{\textbf{Reference}\\\textbf{projects}} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
         \hline
-        Implicit Columns & 20 & 253 & 4 & 17 & 0.984 & 0.937 & 0.960 \\
-        ID Required & 16 & 89 & 13 & 16 & 0.873 & 0.848 & 0.860 \\
-        Keyless Entry & 3 & 35 & 30 & 1 & 0.538 & 0.972 & 0.693 \\
-        Fear of the Unknown & 5 & 19 & 24 & 17 & 0.442 & 0.528 & 0.481 \\
-        31 Flavors & 1 & 38 & 1 & 1 & 0.974 & 0.974 & 0.974 \\
-        Poor Man's Search Engine & 3 & 13 & 4 & 8 & 0.765 & 0.619 & 0.684 \\
-        Rounding Errors & 2 & 13 & 0 & 3 & 1.000 & 0.813 & 0.897 \\
-        \textbf{Micro total} & \textbf{20} & \textbf{460} & \textbf{76} & \textbf{63} & \textbf{0.858} & \textbf{0.880} & \textbf{0.869} \\
+        Implicit Columns & 20 & 253 & 4 & 17 & 0.98 & 0.94 & 0.96 \\
+        ID Required & 16 & 89 & 13 & 16 & 0.87 & 0.85 & 0.86 \\
+        Keyless Entry & 3 & 35 & 30 & 1 & 0.54 & 0.97 & 0.69 \\
+        Fear of the Unknown & 5 & 19 & 24 & 17 & 0.44 & 0.53 & 0.48 \\
+        31 Flavors & 1 & 38 & 1 & 1 & 0.97 & 0.97 & 0.97 \\
+        Poor Man's Search Engine & 3 & 13 & 4 & 8 & 0.76 & 0.62 & 0.68 \\
+        Rounding Errors & 2 & 13 & 0 & 3 & 1.00 & 0.81 & 0.90 \\
+        \textbf{Micro total} & \textbf{20} & \textbf{460} & \textbf{76} & \textbf{63} & \textbf{0.86} & \textbf{0.88} & \textbf{0.87} \\
         \hline
     \end{tabular}
 \end{table}
@@ -84,7 +84,7 @@ The disagreements in Table~\ref{tab:detectionErrors} cluster around local query 
 
 Four mechanisms dominated: all-column \texttt{returning()} calls, keyless audit logs, sentinel defaults, and grouped search expressions. The remaining disagreements mainly involved line boundaries, sparse schema evidence, or class-specific semantics already summarised in the table.
 
-After the detector-informed review, the revised counts were \num{512} true positives, \num{24} false positives, and \num{51} false negatives, corresponding to \num{563} reference events. These counts yield micro precision \num{0.955}, recall \num{0.909}, and F1 \num{0.932}. Table~\ref{tab:revisedClassCounts} shows the four classes whose counts changed after we reviewed the reference annotations.
+After the detector-informed review, the revised counts were \num{512} true positives, \num{24} false positives, and \num{51} false negatives, corresponding to \num{563} reference events. These counts yield micro precision \num{0.96}, recall \num{0.91}, and F1 \num{0.93}. Table~\ref{tab:revisedClassCounts} shows the four classes whose counts changed after we reviewed the reference annotations.
 
 The review identified five ID Required span corrections, four invalid references, and seven missing references. For Keyless Entry, nine disputed username cases were resolved in the detector's favour even though the target username lacked a primary or unique constraint \nobreakcite[Sec.~8.1.2]{isberg2026thesis}. These decisions make the revised counts an optimistic sensitivity analysis.
 
@@ -97,36 +97,36 @@ The review identified five ID Required span corrections, four invalid references
         \hline
         Class & TP & FP & FN & Original F1 & Revised F1 \\
         \hline
-        Implicit Columns & 256 & 1 & 15 & 0.960 & 0.970 \\
-        ID Required & 101 & 1 & 7 & 0.860 & 0.962 \\
-        Keyless Entry & 49 & 16 & 0 & 0.693 & 0.860 \\
-        Fear of the Unknown & 42 & 1 & 17 & 0.481 & 0.824 \\
+        Implicit Columns & 256 & 1 & 15 & 0.96 & 0.97 \\
+        ID Required & 101 & 1 & 7 & 0.86 & 0.96 \\
+        Keyless Entry & 49 & 16 & 0 & 0.69 & 0.86 \\
+        Fear of the Unknown & 42 & 1 & 17 & 0.48 & 0.82 \\
         \hline
     \end{tabular}
 \end{table}
 
-Micro F1 varied by \num{0.010} across the tested span boundaries. Table~\ref{tab:iouSensitivity} reports the complete threshold grid.
+Raising the IoU threshold from \num{0.25} to \num{1.00} reduced the number of matched pairs from \num{462} to \num{457}. Micro F1 decreased by less than \num{0.01} (Table~\ref{tab:iouSensitivity}).
 
 \begin{table}[H]
     \centering
     \small
-    \caption{Sensitivity of pooled occurrence-level agreement to the line-span intersection-over-union (IoU) threshold. True positives (TP), false positives (FP), and false negatives (FN) follow the same one-to-one matching rule for all \num{536} predictions and \num{523} original reference spans. Micro F1 ranges from \num{0.863} to \num{0.873}.}
+    \caption{Sensitivity of pooled occurrence-level agreement to the line-span intersection-over-union (IoU) threshold. True positives (TP), false positives (FP), and false negatives (FN) follow the same one-to-one matching rule for all \num{536} predictions and \num{523} original reference spans.}
     \label{tab:iouSensitivity}
     \begin{tabular}{rrrrrrr}
         \hline
         \textbf{IoU} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
         \hline
-        0.25 & 462 & 74 & 61 & 0.862 & 0.883 & 0.873 \\
-        0.50 & 460 & 76 & 63 & 0.858 & 0.880 & 0.869 \\
-        0.75 & 457 & 79 & 66 & 0.853 & 0.874 & 0.863 \\
-        1.00 & 457 & 79 & 66 & 0.853 & 0.874 & 0.863 \\
+        0.25 & 462 & 74 & 61 & 0.86 & 0.88 & 0.87 \\
+        0.50 & 460 & 76 & 63 & 0.86 & 0.88 & 0.87 \\
+        0.75 & 457 & 79 & 66 & 0.85 & 0.87 & 0.86 \\
+        1.00 & 457 & 79 & 66 & 0.85 & 0.87 & 0.86 \\
         \hline
     \end{tabular}
 \end{table}
 
-Only Implicit Columns and Poor Man's Search Engine changed across these thresholds. The pooled score remained within the \num{0.863}--\num{0.873} range.
+Only Implicit Columns and Poor Man's Search Engine changed across these thresholds.
 
-A \num{10000}-replicate project-cluster bootstrap placed micro precision between \num{0.798} and \num{0.931}, micro recall between \num{0.820} and \num{0.913}, and micro F1 between \num{0.820} and \num{0.912}. These percentile ranges describe sensitivity to the composition of the selected test projects.
+A \num{10000}-replicate project-cluster bootstrap placed micro precision between \num{0.80} and \num{0.93}, micro recall between \num{0.82} and \num{0.91}, and micro F1 between \num{0.82} and \num{0.91}. These percentile ranges describe sensitivity to the composition of the selected test projects.
 
 \subsection{RQ2: How are the detector's flags distributed across the seven SQL antipatterns, eligible files, and repositories in the 602-repository corpus?}\label{sec:rq2CorpusFlags}
 
@@ -136,30 +136,30 @@ The corpus frame contains \num{17988} selected file occurrences in \num{602} rep
     \centering
     \scriptsize
     \setlength{\tabcolsep}{2pt}
-    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files and A the \num{10762} application/query files; All contains \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. The two Fear of the Unknown repository counts overlap in two repositories. Repetition is flags per flagged file. Density counts recorded flags per 100 eligible files. Repository-equal density weights each eligible repository equally, including those with zero recorded flags. Each source role has \num{601} eligible repositories.}
+    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files and A the \num{10762} application/query files; All contains \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. For Fear of the Unknown (A), \num{16} flags came from \num{11} files in ten repositories. The two role counts overlap in two repositories. Repetition is flags per flagged file. Density counts recorded flags per 100 eligible files. Repository-equal density weights each eligible repository equally, including those with zero recorded flags. Each source role has \num{601} eligible repositories.}
     \label{tab:corpusFlags}
     \begin{tabular}{lrrrrr}
         \hline
         \makecell[l]{\textbf{Antipattern}\\\textbf{and role}} & \textbf{Flags} & \makecell{\textbf{Repository}\\\textbf{coverage}} & \makecell{\textbf{File}\\\textbf{breadth}} & \makecell{\textbf{Repeti-}\\\textbf{tion}} & \makecell{\textbf{Density}\\\textbf{pooled / repo.}} \\
         \hline
-        Implicit Columns (A) & 7289 & 535 (88.9) & 2607 (24.2) & 2.80 & 67.73 / 92.63 \\
-        ID Required (G) & 3597 & 523 (86.9) & 3591 (49.7) & 1.00 & 49.78 / 59.90 \\
-        Keyless Entry (G) & 2153 & 200 (33.2) & 1269 (17.6) & 1.70 & 29.80 / 17.76 \\
-        Fear of the Unknown (G) & 1240 & 197 (32.7) & 675 (9.3) & 1.84 & 17.16 / 20.59 \\
-        Fear of the Unknown (A) & 16 & 10 (1.7) & 11 (0.1) & 1.45 & 0.15 / 0.17 \\
-        31 Flavors (G) & 390 & 87 (14.5) & 292 (4.0) & 1.34 & 5.40 / 4.70 \\
-        \makecell[l]{Poor Man's Search Engine (A)} & 583 & 114 (18.9) & 319 (3.0) & 1.83 & 5.42 / 4.27 \\
-        Rounding Errors (G) & 663 & 86 (14.3) & 343 (4.7) & 1.93 & 9.18 / 7.63 \\
-        \textbf{Any retained class (All)} & \textbf{15931} & \textbf{601 (99.8)} & \textbf{7653 (42.5)} & \textbf{2.08} & \textbf{88.56 / 93.63} \\
+        Implicit Columns (A) & 7289 & 535 (88.9) & 2607 (24.2) & 2.8 & 67.7 / 92.6 \\
+        ID Required (G) & 3597 & 523 (86.9) & 3591 (49.7) & 1.0 & 49.8 / 59.9 \\
+        Keyless Entry (G) & 2153 & 200 (33.2) & 1269 (17.6) & 1.7 & 29.8 / 17.8 \\
+        Fear of the Unknown (G) & 1240 & 197 (32.7) & 675 (9.3) & 1.8 & 17.2 / 20.6 \\
+        Fear of the Unknown (A) & 16 & 10 (1.7) & 11 (0.1) & 1.5 & 0.1 / 0.2 \\
+        31 Flavors (G) & 390 & 87 (14.5) & 292 (4.0) & 1.3 & 5.4 / 4.7 \\
+        \makecell[l]{Poor Man's Search Engine (A)} & 583 & 114 (18.9) & 319 (3.0) & 1.8 & 5.4 / 4.3 \\
+        Rounding Errors (G) & 663 & 86 (14.3) & 343 (4.7) & 1.9 & 9.2 / 7.6 \\
+        \textbf{Any retained class (All)} & \textbf{15931} & \textbf{601 (99.8)} & \textbf{7653 (42.5)} & \textbf{2.1} & \textbf{88.6 / 93.6} \\
         \hline
     \end{tabular}
 \end{table}
 
-Table~\ref{tab:corpusFlags} separates class totals, repository coverage, flagged-file breadth, within-file repetition, and density in the corresponding source-role frame. The two most frequent classes have different output structures. ID Required flags cover \num{3591} of \num{7226} generated-schema files, or \qty{49.7}{\percent}, and average \num{1.00} per flagged file. Implicit Columns flags cover \num{2607} of \num{10762} application/query files, or \qty{24.2}{\percent}, and average \num{2.80} flags per flagged file. The first class is therefore broader across its eligible file frame, whereas the second repeats more within flagged files. Implicit Columns and ID Required together account for \num{10886} flags, or \qty{68.3}{\percent} of the output.
+Table~\ref{tab:corpusFlags} separates class totals, repository coverage, flagged-file breadth, within-file repetition, and density in the corresponding source-role frame. The two most frequent classes have different output structures. ID Required flags cover \num{3591} of \num{7226} generated-schema files, or \qty{49.7}{\percent}, and average \num{1.0} per flagged file. Implicit Columns flags cover \num{2607} of \num{10762} application/query files, or \qty{24.2}{\percent}, and average \num{2.8} flags per flagged file. The first class is therefore broader across its eligible file frame, whereas the second repeats more within flagged files. Implicit Columns and ID Required together account for \num{10886} flags, or \qty{68.3}{\percent} of the output.
 
-Requiring the literal \texttt{org.jooq} marker in selected application/query files retained \num{7221} of \num{10762} files and \num{7208} of \num{7888} recorded flags. Flagged-file breadth rose from \qty{25.7}{\percent} to \qty{34.2}{\percent}, and density rose from \num{73.29} to \num{99.82} flags per 100 files. Calls made only through generated classes can lack this marker, so the comparison measures sensitivity to the lexical filter.
+Requiring the literal \texttt{org.jooq} marker in selected application/query files retained \num{7221} of \num{10762} files and \num{7208} of \num{7888} recorded flags. Flagged-file breadth rose from \qty{25.7}{\percent} to \qty{34.2}{\percent}, and density rose from \num{73.3} to \num{99.8} flags per 100 files. Calls made only through generated classes can lack this marker, so the comparison measures sensitivity to the lexical filter.
 
-The same breadth and repetition pattern holds outside the annotated sample (Table~\ref{tab:sampleSensitivity}). In the other \num{541} repositories, ID Required covered \qty{49.5}{\percent} of eligible files and averaged one flag per flagged file. Implicit Columns covered \qty{25.5}{\percent} and averaged \num{2.83} flags per flagged file. This comparison describes detector output by sample membership.
+The same breadth and repetition pattern holds outside the annotated sample (Table~\ref{tab:sampleSensitivity}). In the other \num{541} repositories, ID Required covered \qty{49.5}{\percent} of eligible files and averaged one flag per flagged file. Implicit Columns covered \qty{25.5}{\percent} and averaged \num{2.8} flags per flagged file. This comparison describes detector output by sample membership.
 
 \begin{table}[H]
     \centering
@@ -171,22 +171,22 @@ The same breadth and repetition pattern holds outside the annotated sample (Tabl
         \hline
         Class and role & Subset & Eligible & Flagged & Flags & Breadth & Repetition & Density \\
         \hline
-        ID Required (G) & Annotated (61) & 497 & 260 & 261 & 52.3 & 1.00 & 52.52 \\
+        ID Required (G) & Annotated (61) & 497 & 260 & 261 & 52.3 & 1.0 & 52.5 \\
         & Remaining (541) & 6729 & 3331 & 3336 & 49.5 & 1.00 & 49.58 \\
         & Full (602) & 7226 & 3591 & 3597 & 49.7 & 1.00 & 49.78 \\
-        Implicit Columns (A) & Annotated (61) & 1673 & 291 & 745 & 17.4 & 2.56 & 44.53 \\
+        Implicit Columns (A) & Annotated (61) & 1673 & 291 & 745 & 17.4 & 2.6 & 44.5 \\
         & Remaining (541) & 9089 & 2316 & 6544 & 25.5 & 2.83 & 72.00 \\
         & Full (602) & 10762 & 2607 & 7289 & 24.2 & 2.80 & 67.73 \\
-        Any retained class & Annotated (61) & 2170 & 625 & 1384 & 28.8 & 2.21 & 63.78 \\
+        Any retained class & Annotated (61) & 2170 & 625 & 1384 & 28.8 & 2.2 & 63.8 \\
         & Remaining (541) & 15818 & 7028 & 14547 & 44.4 & 2.07 & 91.96 \\
         & Full (602) & 17988 & 7653 & 15931 & 42.5 & 2.08 & 88.56 \\
         \hline
     \end{tabular}
 \end{table}
 
-The remaining repositories had higher pooled density across all classes. Generated schema accounted for \qty{42.5}{\percent} of their eligible files, compared with \qty{22.9}{\percent} in the annotated sample. Generated-schema density was slightly lower outside the sample (\num{110.79} versus \num{118.31} flags per 100 files), while application/query density was higher (\num{78.03} versus \num{47.58}). Both the file mix and the higher density within application/query files contribute to the pooled difference.
+The remaining repositories had higher pooled density across all classes. Generated schema accounted for \qty{42.5}{\percent} of their eligible files, compared with \qty{22.9}{\percent} in the annotated sample. Generated-schema density was slightly lower outside the sample (\num{110.8} versus \num{118.3} flags per 100 files), while application/query density was higher (\num{78.0} versus \num{47.6}). Both the file mix and the higher density within application/query files contribute to the pooled difference.
 
-Across all repositories, pooled density is \num{88.56} flags per 100 relevant files. The repository-equal mean is \num{93.63}, and the median is \num{83.46}, with an interquartile interval of \numrange{51.28}{120.00}. Raw flag count correlates with relevant-file count at Spearman $\rho=\num{0.778}$. Large repositories contain \qty{43.8}{\percent} of relevant files and \qty{39.8}{\percent} of flags. Their pooled density was \num{80.50} recorded flags per 100 selected files, compared with \num{93.19} in small repositories and \num{96.65} in medium repositories. The run did not retain per-file completion or truncation records, so their effect on these differences is unknown.
+Across all repositories, pooled density is \num{88.6} flags per 100 relevant files. The repository-equal mean is \num{93.6}, and the median is \num{83.5}, with an interquartile interval of \numrange{51.3}{120.0}. Raw flag count correlates with relevant-file count at Spearman $\rho=\num{0.778}$. Large repositories contain \qty{43.8}{\percent} of relevant files and \qty{39.8}{\percent} of flags. Their pooled density was \num{80.5} recorded flags per 100 selected files, compared with \num{93.2} in small repositories and \num{96.7} in medium repositories. The run did not retain per-file completion or truncation records, so their effect on these differences is unknown.
 
 Repository size therefore explains part of the raw concentration. The 61 highest-count repositories contain \qty{59.1}{\percent} of all flags and \qtyrange{48.1}{49.6}{\percent} of relevant files across the three-way cutoff tie. Their density is \numrange{1.47}{1.56} times that of the remaining repositories. High-count repositories combine greater file volume with higher density, while the large stratum as a whole has the lowest pooled density.
 
@@ -201,8 +201,8 @@ Table~\ref{tab:exactContentSensitivity} separates the duplicate-file accounting 
         \hline
         \textbf{Measure} & \textbf{Result} \\
         \hline
-        File occurrences in exact-duplicate groups & \num{1109} (\qty{6.17}{\percent}) \\
-        Raw flags in those groups & \num{1080} (\qty{6.78}{\percent}) \\
+        File occurrences in exact-duplicate groups & \num{1109} (\qty{6.2}{\percent}) \\
+        Raw flags in those groups & \num{1080} (\qty{6.8}{\percent}) \\
         Exact-duplicate groups & \num{488} \\
         Copies beyond the first in each group & \num{621} \\
         Unique file contents & \num{17367} \\

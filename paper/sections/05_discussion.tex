@@ -4,7 +4,7 @@ The detector's flags could help developers select code for manual inspection. Th
 
 \subsection{Interpreting flags by antipattern class}
 
-Different antipattern classes require different checks. For Implicit Columns, developers can inspect which columns a query selects and how the application uses its results. For Keyless Entry, they need to decide whether a column represents a relationship that needs a foreign-key constraint. Table~\ref{tab:toolDetections} reports precision of \num{0.984} and \num{0.538}, respectively, against the original reference. This difference also shows why the pooled score provides limited guidance for individual classes.
+Different antipattern classes require different checks. For Implicit Columns, developers can inspect which columns a query selects and how the application uses its results. For Keyless Entry, they need to decide whether a column represents a relationship that needs a foreign-key constraint. Table~\ref{tab:toolDetections} reports precision of \num{0.98} and \num{0.54}, respectively, against the original reference. This difference also shows why the pooled score provides limited guidance for individual classes.
 
 Audit-log tables illustrate why this decision needs application context. They accounted for half of Keyless Entry's apparent false positives, and the prompt did not exempt them. Before changing the schema, developers would need to assess whether enforcing a relationship suits the table's intended behaviour.
 
