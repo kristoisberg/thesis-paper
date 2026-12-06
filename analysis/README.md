@@ -136,6 +136,16 @@ The article cost column uses OpenRouter-reported charges confirmed by the study 
 | 6 | Claude Opus 4.5 / Chain-of-Thought | 40.86 | 40.862095 |
 | 7 | Claude Opus 4.5 / Tree-of-Thought-inspired | 81.43 | 80.850875 |
 
+### Validation matching sensitivity
+
+The [16-configuration comparison](validation_matching_sensitivity.csv) reports reference-support-weighted precision, recall and F1 under both scoring rules. The script reads the stored prediction tables and scores the same 581 references at line-span IoU 0.50. It checks each notebook's prediction count and reproduces its original weighted scores to the four displayed decimal places before applying the one-to-one matcher used for the held-out results. Both rules give the same unrounded F1 ordering. Claude Opus 4.5 remains the highest-scoring Zero-Shot configuration.
+
+Run from the article repository root with the dependencies in [requirements.txt](requirements.txt) and a checkout of the frozen study materials.
+
+```bash
+python analysis/validation_matching_sensitivity.py /path/to/masters-thesis
+```
+
 ## Dependencies and recomputation
 
 The original data processing and evaluations used [Jupyter notebooks](https://jupyter.org/). The archive contains 26 top-level notebooks and 16 backups for combinations of model and prompt. Notebook metadata records Python 3.14.3 in 38 notebooks and Python 3.13.5 in four backups. The notebooks import NumPy, pandas, scikit-learn, matplotlib, seaborn, the OpenAI Python SDK, Pydantic, and `requests_async`. The original environment has no requirements or lock file, so its exact package versions are unavailable.
