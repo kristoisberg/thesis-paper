@@ -30,28 +30,33 @@ We selected Claude Opus 4.5 with Zero-Shot prompts, reasoning disabled, and temp
 
 In one run, the detector returned \num{536} predictions from \num{502} relevant files in the \num{20}-repository test partition. The original reference contained \num{523} spans. At the prespecified intersection-over-union threshold of \num{0.50}, the one-to-one matching procedure yielded \num{460} true positives, \num{76} false positives, and \num{63} false negatives. The corresponding micro precision, recall, and F1-score were \num{0.858}, \num{0.880}, and \num{0.869}.
 
+Two of the \num{63} false negatives were ID Required references outside the selected test files. The path filter excluded a MySQL table containing one reference. The other reference used a module path absent from the selected files. Restricting the comparison to selected files gives ID Required recall of $89/103$ and pooled micro F1 of $920/1057$, compared with $920/1059$ in the primary evaluation.
+
 Table~\ref{tab:toolDetections} shows that the aggregate result masks substantial class differences. F1-scores ranged from \num{0.481} for Fear of the Unknown to \num{0.974} for 31 Flavors. Implicit Columns, 31 Flavors, and Rounding Errors each exceeded \num{0.89}, whereas Keyless Entry, Fear of the Unknown, and Poor Man's Search Engine remained below \num{0.70}. The macro precision, recall, and F1-score were \num{0.797}, \num{0.813}, and \num{0.793}; the reference-support-weighted values were \num{0.885}, \num{0.880}, and \num{0.877}. These aggregates reinforce the need to interpret each corpus flag class in light of its own held-out agreement. The \num{39} references for 31 Flavors came from one test repository, and the \num{16} for Rounding Errors came from two. Their high F1 scores therefore describe agreement on a small number of projects.
 
 \begin{table}[H]
     \centering
     \small
-    \caption{Occurrence-level agreement with the original reference spans at intersection over union \num{0.50}. True positives (TP), false positives (FP), and false negatives (FN) are one-to-one event-matching counts; true negatives are undefined for this localisation task. The final row pools all classes.}
+    \caption{Occurrence-level agreement with the original reference spans at intersection over union \num{0.50}. True positives (TP), false positives (FP), and false negatives (FN) are one-to-one event-matching counts; true negatives are undefined for this localisation task. Reference projects are repositories with at least one original reference for the class. The final row pools all classes.}
     \label{tab:toolDetections}
-    \begin{tabular}{lrrrrrr}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lrrrrrrr}
         \hline
-        \textbf{Antipattern} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+        \textbf{Antipattern} & \makecell{\textbf{Reference}\\\textbf{projects}} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
         \hline
-        Implicit Columns & 253 & 4 & 17 & 0.984 & 0.937 & 0.960 \\
-        ID Required & 89 & 13 & 16 & 0.873 & 0.848 & 0.860 \\
-        Keyless Entry & 35 & 30 & 1 & 0.538 & 0.972 & 0.693 \\
-        Fear of the Unknown & 19 & 24 & 17 & 0.442 & 0.528 & 0.481 \\
-        31 Flavors & 38 & 1 & 1 & 0.974 & 0.974 & 0.974 \\
-        Poor Man's Search Engine & 13 & 4 & 8 & 0.765 & 0.619 & 0.684 \\
-        Rounding Errors & 13 & 0 & 3 & 1.000 & 0.813 & 0.897 \\
-        \textbf{Micro total} & \textbf{460} & \textbf{76} & \textbf{63} & \textbf{0.858} & \textbf{0.880} & \textbf{0.869} \\
+        Implicit Columns & 20 & 253 & 4 & 17 & 0.984 & 0.937 & 0.960 \\
+        ID Required & 16 & 89 & 13 & 16 & 0.873 & 0.848 & 0.860 \\
+        Keyless Entry & 3 & 35 & 30 & 1 & 0.538 & 0.972 & 0.693 \\
+        Fear of the Unknown & 5 & 19 & 24 & 17 & 0.442 & 0.528 & 0.481 \\
+        31 Flavors & 1 & 38 & 1 & 1 & 0.974 & 0.974 & 0.974 \\
+        Poor Man's Search Engine & 3 & 13 & 4 & 8 & 0.765 & 0.619 & 0.684 \\
+        Rounding Errors & 2 & 13 & 0 & 3 & 1.000 & 0.813 & 0.897 \\
+        \textbf{Micro total} & \textbf{20} & \textbf{460} & \textbf{76} & \textbf{63} & \textbf{0.858} & \textbf{0.880} & \textbf{0.869} \\
         \hline
     \end{tabular}
 \end{table}
+
+For Fear of the Unknown, generated-schema files contained \num{35} references across four projects, with \num{19} true positives, \num{23} false positives, and \num{16} false negatives. The application/query role had one reference and one prediction in different projects, giving one false positive and one false negative.
 
 \subsubsection{Class-specific errors}\label{sec:detectionErrors}
 
@@ -79,7 +84,9 @@ The disagreements in Table~\ref{tab:detectionErrors} cluster around local query 
 
 Four mechanisms dominated: all-column \texttt{returning()} calls, keyless audit logs, sentinel defaults, and grouped search expressions. The remaining disagreements mainly involved line boundaries, sparse schema evidence, or class-specific semantics already summarised in the table.
 
-After the detector-informed review, the revised counts were \num{512} true positives, \num{24} false positives, and \num{51} false negatives, corresponding to \num{563} reference events. These counts yield micro precision \num{0.955}, recall \num{0.909}, and F1 \num{0.932}. The predictions are unchanged. We treat these results as an optimistic sensitivity analysis. Table~\ref{tab:revisedClassCounts} shows the four classes with changed counts.
+After the detector-informed review, the revised counts were \num{512} true positives, \num{24} false positives, and \num{51} false negatives, corresponding to \num{563} reference events. These counts yield micro precision \num{0.955}, recall \num{0.909}, and F1 \num{0.932}. Table~\ref{tab:revisedClassCounts} shows the four classes whose counts changed after we reviewed the reference annotations.
+
+The review identified five ID Required span corrections, four invalid references, and seven missing references. For Keyless Entry, nine disputed username cases were resolved in the detector's favour even though the target username lacked a primary or unique constraint \nobreakcite[Sec.~8.1.2]{isberg2026thesis}. These decisions make the revised counts an optimistic sensitivity analysis.
 
 \begin{table}[H]
     \centering

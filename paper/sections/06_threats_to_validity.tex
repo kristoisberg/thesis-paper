@@ -18,7 +18,7 @@ The primary evaluation retains the original annotations. The sensitivity analysi
 
 Codebook refinement, class retention, and project partitioning were data-dependent. The codebook was developed across the \num{61} repositories before partitioning, so its rules could reflect cases from projects later assigned to the test set. The support rule used the complete annotation set, and the split was selected from \num{1000000} seeds using per-class occurrence balance. Project-disjoint assignment prevents file overlap, but the definitions, retained classes, and split composition remain adapted to the observed sample.
 
-The initial file counts used an incomplete exclusion list for irrelevant generated files. Correcting those counts did not change the annotated sample or project partitions. All retained corpus flags belonged to the selected file frame. Two ID Required references fell outside the selected test files. The path filter excluded a MySQL table containing one reference. The other reference used a module path absent from the selected files. Both remained in the primary evaluation and contributed two of the \num{63} false negatives.
+The initial file counts used an incomplete exclusion list for irrelevant generated files. Correcting those counts did not change the annotated sample or project partitions. All retained corpus flags belonged to the selected file frame. The held-out results describe the two reference spans outside the selected test files and their effect on agreement (Section~\ref{sec:rq1Agreement}).
 
 Model and prompt selection used one validation partition and one observed run per configuration. The selected configuration may therefore depend on that partition and execution.
 
