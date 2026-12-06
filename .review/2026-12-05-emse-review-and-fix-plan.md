@@ -2,6 +2,8 @@
 
 5 December 2026
 
+Status: all eight steps are complete. See the [final revision checks](2026-12-06-emse-revision-closure.md).
+
 This plan reconciles the six files added in commit `6bddbb5` with the manuscript after the author's manual updates in `04bcc5c`. It builds on the [November closure ledger](2026-11-19-step-8-closure.md). The author confirmed three choices. Keep Table 7 in Results. Report the one-to-one validation check briefly in the article and in full in the replication materials. Include the targeted audit of the historical Java snapshot. The remaining scope follows the November decision to use existing runs and annotations with targeted reanalysis.
 
 The [original analysis](../reviews/Gemini_4_Neon_vigade_analyys_2026_11_29.md) and [instructions](../reviews/emse_parandusjuhised.md) identify several real manuscript defects. The [follow-up analysis](../reviews/Astra_ylevaadatud_Gemini_4_Neon_vigade_analyys_2026_11_30.md) and [revised instructions](../reviews/emse_parandusjuhised_astra.md) correct some proposed inferences and add four findings. Both cover notes were considered. The findings that matter most are omitted annotation rules, overstatement of the file filter, differences between evaluation stages, and what the detector-informed counts can substantiate.
