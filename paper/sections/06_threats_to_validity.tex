@@ -6,7 +6,7 @@ The seven antipattern classes follow study-specific operational definitions deri
 
 For schema-level Fear of the Unknown, a nullable declaration with a non-NULL default was sufficient screening evidence. A default does not prevent explicit NULL values. Annotation could also inspect business logic, which may be unavailable in a single-file detector request. These screening rules and differences in available context can contribute to disagreements independently of model capability.
 
-The primary matching rule treats class-labelled line spans as events and requires one-to-one overlap at intersection over union \num{0.50}. It captures class, occurrence count, and approximate localisation, but may count grouping differences as errors even when the detector identifies the same problematic code. True negatives are undefined, and the threshold analysis tests robustness only to the chosen span boundary.
+The primary matching rule treats class-labelled line spans as events and matches them one to one at a minimum intersection over union of \num{0.50}. It captures class, occurrence count, and approximate localisation, but may count grouping differences as errors even when the detector identifies the same problematic code. True negatives are undefined, and the threshold analysis tests robustness only to the chosen span boundary.
 
 The corpus measures use role-eligible files as denominators. The substring filter can admit application files unrelated to jOOQ. Even files that use jOOQ may contain no eligible projection or search predicate. The exploratory categories classify returned fragments without resolving call targets. Estimating antipattern prevalence or API risk would require an independent audit with API-opportunity denominators.
 
@@ -32,7 +32,7 @@ The corpus includes all \num{61} sampled repositories and is therefore not an in
 
 \subsection{Conclusion validity}
 
-The held-out reference is imbalanced across classes and projects. As Table~\ref{tab:trainingTestValidationSplit} shows, Implicit Columns contributes \num{270} of the \num{523} reference occurrences, and several classes have support in only one to five test repositories. The micro aggregate is dominated by Implicit Columns. Sparse class estimates are sensitive to individual projects.
+The held-out reference is imbalanced across classes and projects. As Table~\ref{tab:trainingTestValidationSplit} shows, Implicit Columns accounts for \num{270} of the \num{523} reference occurrences and has the greatest influence on the micro aggregate. Several classes have support in only one to five test repositories, making their estimates sensitive to individual projects.
 
 The bootstrap resamples whole projects, keeping each project's annotations and predictions together. Its ranges describe sensitivity to the composition of the selected 20 test projects. Because class counts informed the selection of this partition, the ranges should not be interpreted as population confidence intervals. They also do not measure variation between repeated detector runs. Some rare classes occur in few test projects. Resamples can omit those projects, leaving some metrics undefined. Resampling cannot increase the number of independent projects supporting a class. The configuration comparison is likewise descriptive because each model-prompt pair was observed once on one validation partition. The intersection-over-union analysis tests only the span threshold. These results bound conclusions about class and configuration differences to the observed partitions and executions.
 

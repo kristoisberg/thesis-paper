@@ -2,7 +2,7 @@
 
 SQL antipatterns are recurring database-design or query-construction choices that can impair performance, maintainability, portability, or data integrity \citetext{\citealp[p. 1]{karwin2023sql}; \citealp[p. 4]{alshemaimri2021survey}}. Prior studies have reported them in open-source and industrial systems \nobreakcite{muse2020prevalence,sharma2018smelly}, and controlled measurements have shown costs for particular antipatterns \citetext{\citealp{lyu2019quantifying}; \citealp[pp. 2334--2335]{DBLP:conf/sigmod/DintyalaNA20}}.
 
-Compared with traditional code smells \nobreakcite[Ch. 3]{fowler2019refactoring}, \nobreaktextcite{muse2020prevalence} found that SQL antipattern occurrences tended to remain unfixed for longer and were more likely to persist throughout a system's lifetime. The researchers suggested that this pattern may reflect either developers' lack of awareness of SQL antipatterns and their disadvantages or the comparatively low priority assigned to fixing them. Detection can expose these choices during development, but the analysed source representation determines what a detector can observe.
+\nobreaktextcite{muse2020prevalence} found that SQL antipatterns tended to remain unfixed longer than traditional code smells \nobreakcite[Ch. 3]{fowler2019refactoring} and were more likely to persist throughout a system's lifetime. The researchers suggested that this pattern may reflect either developers' lack of awareness of SQL antipatterns and their disadvantages or the comparatively low priority assigned to fixing them. Detection can expose these choices during development, but the analysed source representation determines what a detector can observe.
 
 jOOQ embeds SQL construction in Java through a fluent domain-specific language and generated schema classes \nobreakcite{jooq2025sql,jooq2025codegen}. A query may therefore be distributed across Java source units rather than available as a complete SQL statement. Existing SQL-antipattern detectors analyse executed statements \nobreakcite{DBLP:conf/sigmod/DintyalaNA20}, recover SQL text from host-language source \nobreakcite{sharma2018smelly,nagy2017static,nagy2018sqlinspect}, or detect smells in PL/SQL snippets \nobreakcite{de2025effectiveness}. Existing evaluations leave open how well a detector can identify and locate individual SQL antipatterns in jOOQ source.
 
@@ -18,7 +18,7 @@ The study addresses two research questions:
 The study makes three contributions:
 
 \begin{itemize}
-    \item an occurrence-level reference dataset containing \num{1562} class-labelled spans across 19 operationalised SQL antipatterns from 61 sampled jOOQ repositories, with seven classes retained for detector analysis;
-    \item a project-disjoint evaluation against original reference spans, with class-specific error analysis and sensitivity to matching thresholds and test-project composition; and
-    \item a file-normalised characterisation of detector flags in 602 identified repositories, covering breadth, repetition, repository-size sensitivity, and exact-content sensitivity; complemented by an analysis of recurring patterns in source fragments for two query classes.
+    \item An occurrence-level reference dataset that contains \num{1562} class-labelled spans from 61 sampled jOOQ repositories and covers 19 SQL antipattern classes, seven of which we retained for detector analysis.
+    \item A project-disjoint evaluation that compares predictions with original reference spans, examines class-specific errors, and tests sensitivity to matching thresholds and test-project composition.
+    \item A file-normalised analysis of flags in 602 repositories that measures breadth and repetition, tests sensitivity to repository size and exact copies, and examines recurring source-fragment patterns for two query classes.
 \end{itemize}

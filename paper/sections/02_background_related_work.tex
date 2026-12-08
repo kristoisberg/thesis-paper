@@ -1,10 +1,10 @@
 \section{Background and Related Work}\label{sec:background}
 
-Occurrence-level evaluation requires explicit class definitions, a representation of jOOQ source, and comparison with prior detectors' output units.
+Occurrence-level evaluation requires explicit class definitions, a representation of jOOQ source, and a comparison with prior detectors' output units.
 
 \subsection{SQL antipatterns and evaluated classes}\label{sec:sqlAntipatterns}
 
-SQL antipatterns are recurring database-design or query-construction choices that impair properties such as performance, maintainability, portability, or data integrity \citetext{\citealp[p. 1]{karwin2023sql}; \citealp[p. 4]{alshemaimri2021survey}}. The term ``antipattern'' describes common solutions to recurring problems that prove ineffective and have negative long-term consequences \citetext{\citealp[p. 46]{koenig1995patterns}; \citealp[p. 4]{ambler1998process}; \citealp[p. 6]{brown1998antipatterns}}.
+SQL antipatterns are recurring database-design or query-construction choices that impair properties such as performance, maintainability, portability, or data integrity \citetext{\citealp[p. 1]{karwin2023sql}; \citealp[p. 4]{alshemaimri2021survey}}. The term ``antipattern'' describes common solutions that prove ineffective at solving recurring problems and have negative long-term consequences \citetext{\citealp[p. 46]{koenig1995patterns}; \citealp[p. 4]{ambler1998process}; \citealp[p. 6]{brown1998antipatterns}}.
 
 Karwin's catalogue, first published in 2010, provides the base definitions used in this study \nobreakcite{karwin2023sql}. Later work has proposed broader and vendor-specific taxonomies \nobreakcite{alshemaimri2021survey,eessaar2022, eessaar2023,factor2014sql,angelakos2025PostgreSQL}. Prior studies found SQL antipatterns in open-source and industrial systems \nobreakcite{muse2020prevalence,sharma2018smelly}. 
 
@@ -87,11 +87,11 @@ SQL-antipattern detectors use several representations before producing a warning
 
 SQLInspect resolves SQL strings within Java procedures and passes the recovered statements to a fault-tolerant SQL parser \nobreakcite{nagy2017static,nagy2018sqlinspect}. The parser is designed to handle incomplete statement sections caused by extraction errors. Rules then detect four query-related antipattern classes defined by Karwin \nobreakcite{nagy2017static,karwin2023sql}. Like DbDeo, this pipeline reports findings from a parsed SQL statement recovered from host-language source.
 
-Other approaches begin from database-side representations. SQLCheck parses application query logs and applies static and dynamic analysis to individual queries and relationships among consecutive queries \nobreakcite{DBLP:conf/sigmod/DintyalaNA20}.  \textcite{eessaar2022,eessaar2023} uses queries based on database system catalogue to detect occurrences of database design antipatterns in the schema design.
+Other approaches begin from database-side representations. SQLCheck parses application query logs and applies static and dynamic analysis to individual queries and relationships among consecutive queries \nobreakcite{DBLP:conf/sigmod/DintyalaNA20}. \textcite{eessaar2022,eessaar2023} uses queries against the database system catalogue to detect schema-design antipatterns.
 
 \textcite{DBLP:journals/tse/ChenSJHNF16} locate redundant data access in applications that use object-relational mapping (ORM). They combine static analysis of database-accessing methods with execution traces and generated SQL. Their analysis checks which retrieved data the transaction uses. Our Implicit Columns criterion identifies jOOQ expressions that fetch all columns without an explicit projection.
 
-LLM-based detection can also report source locations. In PL/SQL snippets, \textcite{de2025effectiveness} asked models to return the smell type and affected lines. Table~\ref{tab:detectionApproaches} compares the source representations and outputs of these approaches.
+LLM-based detection can also report source locations. \textcite{de2025effectiveness} asked models to return the smell type and affected lines in PL/SQL snippets. Table~\ref{tab:detectionApproaches} compares the source representations and outputs of these approaches.
 
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
     \caption{Representations and output units of detection approaches relevant to jOOQ source analysis. API denotes application programming interface, AST denotes abstract syntax tree, and LLM denotes large language model.}
