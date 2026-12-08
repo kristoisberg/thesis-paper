@@ -28,7 +28,7 @@ We selected Claude Opus 4.5 with Zero-Shot prompts, reasoning disabled, and temp
 
 \subsection{RQ1: What occurrence-level agreement does the detector achieve on held-out jOOQ projects?}\label{sec:rq1Agreement}
 
-In one run, the detector returned \num{536} predictions from \num{502} relevant files in the \num{20}-repository test partition. The original reference contained \num{523} spans. At the prespecified intersection-over-union threshold of \num{0.50}, the one-to-one matching procedure yielded \num{460} true positives, \num{76} false positives, and \num{63} false negatives. The corresponding micro precision, recall, and F1-score were \num{0.86}, \num{0.88}, and \num{0.87}.
+In one run, the detector returned \num{536} predictions from \num{502} relevant files in the \num{20}-repository test partition. The run took \num{386} seconds and cost \usd{14.34}. The original reference contained \num{523} spans. At the prespecified intersection-over-union threshold of \num{0.50}, the one-to-one matching procedure yielded \num{460} true positives, \num{76} false positives, and \num{63} false negatives. The corresponding micro precision, recall, and F1-score were \num{0.86}, \num{0.88}, and \num{0.87}.
 
 Two of the \num{63} false negatives were ID Required references outside the selected test files. The path filter excluded a MySQL table whose primary-key column was named \texttt{id}. The other reference pointed to a generated Java file that was absent from the source snapshot. Restricting the comparison to selected files gives ID Required recall of $89/103$ and pooled micro F1 of $920/1057$, compared with $920/1059$ in the primary evaluation.
 
@@ -155,7 +155,7 @@ The corpus frame contains \num{17988} selected file occurrences in \num{602} rep
     \end{tabular}
 \end{table}
 
-Table~\ref{tab:corpusFlags} separates class totals, repository coverage, flagged-file breadth, within-file repetition, and density in the corresponding source-role frame. The two most frequent classes have different output structures. ID Required flags cover \num{3591} of \num{7226} generated-schema files, or \qty{49.7}{\percent}, and average \num{1.0} per flagged file. Implicit Columns flags cover \num{2607} of \num{10762} application/query files, or \qty{24.2}{\percent}, and average \num{2.8} flags per flagged file. The first class is therefore broader across its eligible file frame, whereas the second repeats more within flagged files. Implicit Columns and ID Required together account for \num{10886} flags, or \qty{68.3}{\percent} of the output.
+ID Required flags covered a larger share of eligible files, while Implicit Columns flags occurred more often within flagged files (Table~\ref{tab:corpusFlags}). ID Required flags covered \num{3591} of \num{7226} generated-schema files, or \qty{49.7}{\percent}, and averaged \num{1.0} per flagged file. Implicit Columns flags covered \num{2607} of \num{10762} application/query files, or \qty{24.2}{\percent}, and averaged \num{2.8} per flagged file. Together these two classes accounted for \num{10886} flags, or \qty{68.3}{\percent} of the output.
 
 Requiring the literal \texttt{org.jooq} marker in selected application/query files retained \num{7221} of \num{10762} files and \num{7208} of \num{7888} recorded flags. Flagged-file breadth rose from \qty{25.7}{\percent} to \qty{34.2}{\percent}, and density rose from \num{73.3} to \num{99.8} flags per 100 files. Calls made only through generated classes can lack this marker, so the comparison measures sensitivity to the lexical filter.
 
