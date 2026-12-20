@@ -6,6 +6,8 @@ The seven antipattern classes follow study-specific operational definitions deri
 
 For schema-level Fear of the Unknown, a nullable declaration with a non-NULL default was sufficient screening evidence. A default does not prevent explicit NULL values. Annotation could also inspect business logic, which may be unavailable in a single-file detector request. These screening rules and differences in available context can contribute to disagreements independently of model capability.
 
+For query-level Fear of the Unknown, the model had only the target file as source context. Evidence of nullability could reside in a separate schema declaration. The test set had one application/query reference for this class, so assessing the \num{16} flags recorded in that role across the corpus requires a separate audit (Section~\ref{sec:rq1Agreement}, Table~\ref{tab:corpusFlags}).
+
 The primary matching rule treats class-labelled line spans as events and matches them one to one at a minimum intersection over union of \num{0.50}. It captures class, occurrence count, and approximate localisation, but may count grouping differences as errors even when the detector identifies the same problematic code. True negatives are undefined, and the threshold analysis tests robustness only to the chosen span boundary.
 
 The corpus measures use role-eligible files as denominators. The substring filter can admit application files unrelated to jOOQ. Even files that use jOOQ may contain no eligible projection or search predicate. The exploratory categories classify returned fragments without resolving call targets. Estimating antipattern prevalence or API risk would require an independent audit with API-opportunity denominators.
