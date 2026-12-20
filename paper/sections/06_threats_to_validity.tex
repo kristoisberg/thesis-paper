@@ -40,12 +40,12 @@ The bootstrap resamples whole projects, keeping each project's annotations and p
 
 \subsection{Reliability validity}
 
-The repeat-annotation exercise measures the same annotator's consistency after 30 days across the original 19-class scope. Its F1-score of \num{0.94} does not establish reproducibility across annotators or adjudicated correctness for the seven retained detector classes.
+The \href{https://github.com/kristoisberg/thesis-paper/blob/85ee1fe0ac7e83a0adcb18a4940c3c4935c10c52/analysis/README.md\#repeat-annotation-recount}{repeat-annotation results} measure the same annotator's consistency after 30 days across the original 19-class scope. The pooled F1-score of \num{0.94} does not establish reproducibility across annotators or adjudicated correctness for the seven retained detector classes.
 
 File-level completion records were not retained for the corpus run, so unsuccessful requests cannot be distinguished from successful responses containing no detections.
 
-The number of requests affected by input truncation was not recorded. Character-based budgeting does not establish that every request satisfied the model's token limits, and omitted source or key context could affect detections.
+We did not record the number of truncated requests. The character budget approximates the model's token limits, and missing source or key context could affect detections. The effect of the preprocessing differences on agreement and flag counts is unknown (Section~\ref{sec:experimentsQuantitative}).
 
 The detector was run once on the held-out partition and once on the corpus, leaving run-to-run variance unmeasured. The eight groups with differing events across byte-identical files lack verified identical requests, so their outputs cannot isolate the cause of disagreement or estimate run-to-run variance. The hosted model and gateway can also change, so reproduction depends on continued service access as well as preserved local artefacts.
 
-Incomplete request and provider records limit exact replay. The \href{https://github.com/kristoisberg/thesis-paper/blob/d3cca39938faccfeb04ec4ef48b901fb6d3323b1/analysis/README.md\#frozen-snapshots-and-preserved-outputs}{replication guide} lists the preserved inputs and outputs for recomputing the results. The \href{https://github.com/kristoisberg/thesis-paper/blob/bb3bf6056cc7bbda29bb0fb5f0b720e7f9d06028/analysis/corpus_source_manifest.csv}{source-file manifest} records the selected files and their content hashes.
+Incomplete request and provider records limit exact replay. The \href{https://github.com/kristoisberg/thesis-paper/blob/85ee1fe0ac7e83a0adcb18a4940c3c4935c10c52/analysis/README.md\#frozen-snapshots-and-preserved-outputs}{replication guide} lists the preserved inputs and outputs for recomputing the results. The \href{https://github.com/kristoisberg/thesis-paper/blob/85ee1fe0ac7e83a0adcb18a4940c3c4935c10c52/analysis/corpus_source_manifest.csv}{source-file manifest} records the selected files and their content hashes.
