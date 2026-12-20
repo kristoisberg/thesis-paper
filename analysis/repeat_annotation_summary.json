@@ -45,6 +45,98 @@
   ],
   "original_events": 158,
   "original_negative_files": 64,
+  "per_class": {
+    "31 Flavors": {
+      "exact_labelled_matches": 9,
+      "f1": 1.0,
+      "original_events": 9,
+      "repeated_events": 9
+    },
+    "Ambiguous Groups": {
+      "exact_labelled_matches": 8,
+      "f1": 1.0,
+      "original_events": 8,
+      "repeated_events": 8
+    },
+    "Entity-Attribute-Value": {
+      "exact_labelled_matches": 0,
+      "f1": 0.0,
+      "original_events": 1,
+      "repeated_events": 0
+    },
+    "Fear of the Unknown": {
+      "exact_labelled_matches": 8,
+      "f1": 0.7619047619047619,
+      "original_events": 13,
+      "repeated_events": 8
+    },
+    "ID Required": {
+      "exact_labelled_matches": 20,
+      "f1": 0.975609756097561,
+      "original_events": 21,
+      "repeated_events": 20
+    },
+    "Implicit Columns": {
+      "exact_labelled_matches": 68,
+      "f1": 0.9714285714285714,
+      "original_events": 72,
+      "repeated_events": 68
+    },
+    "Keyless Entry": {
+      "exact_labelled_matches": 6,
+      "f1": 0.8571428571428571,
+      "original_events": 6,
+      "repeated_events": 8
+    },
+    "Multicolumn Attributes": {
+      "exact_labelled_matches": 0,
+      "f1": 0.0,
+      "original_events": 0,
+      "repeated_events": 1
+    },
+    "Naive Trees": {
+      "exact_labelled_matches": 1,
+      "f1": 1.0,
+      "original_events": 1,
+      "repeated_events": 1
+    },
+    "Phantom Files": {
+      "exact_labelled_matches": 0,
+      "f1": 0.0,
+      "original_events": 2,
+      "repeated_events": 0
+    },
+    "Polymorphic Associations": {
+      "exact_labelled_matches": 1,
+      "f1": 1.0,
+      "original_events": 1,
+      "repeated_events": 1
+    },
+    "Poor Man\u2019s Search Engine": {
+      "exact_labelled_matches": 14,
+      "f1": 1.0,
+      "original_events": 14,
+      "repeated_events": 14
+    },
+    "Random Selection": {
+      "exact_labelled_matches": 2,
+      "f1": 1.0,
+      "original_events": 2,
+      "repeated_events": 2
+    },
+    "Readable Passwords": {
+      "exact_labelled_matches": 0,
+      "f1": 0.0,
+      "original_events": 1,
+      "repeated_events": 0
+    },
+    "Rounding Errors": {
+      "exact_labelled_matches": 7,
+      "f1": 0.875,
+      "original_events": 7,
+      "repeated_events": 9
+    }
+  },
   "precision": 0.9664429530201343,
   "recall": 0.9113924050632911,
   "repeated_events": 149,

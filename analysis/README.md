@@ -176,6 +176,18 @@ python analysis/repeat_annotation_check.py /path/to/masters-thesis \
 
 The standard-library script reads `datasets/files-to-reannotate.csv`, `datasets/ground-truth.csv`, and `datasets/reannotated-ground-truth.csv`. The [summary](repeat_annotation_summary.json) records input hashes and the full recount. Multiset intersection by project, file, class, and inclusive span yields 144 matches among 158 original and 149 repeated events: precision 0.966, recall 0.911, and F1 0.938.
 
+The table gives exact matches for the seven retained classes. Both annotation passes were made by the same annotator. The original and repeat counts show how many events support each class score. The pooled F1 above includes all classes observed in the 128 files. The JSON summary gives the breakdown for every observed class.
+
+| Class | Original events | Repeat events | Exact matches | F1 |
+|---|---:|---:|---:|---:|
+| Implicit Columns | 72 | 68 | 68 | 0.97 |
+| ID Required | 21 | 20 | 20 | 0.98 |
+| Keyless Entry | 6 | 8 | 6 | 0.86 |
+| Fear of the Unknown | 13 | 8 | 8 | 0.76 |
+| 31 Flavors | 9 | 9 | 9 | 1.00 |
+| Poor Man’s Search Engine | 14 | 14 | 14 | 1.00 |
+| Rounding Errors | 7 | 9 | 7 | 0.88 |
+
 The script also replays the archived notebook's span-first procedure, reproducing its historical 142 same-class pairs. At line 99 of `boogiespook/waltz-test`'s `EntityStatisticDefinition.java`, both passes contain Keyless Entry and Naive Trees, but the row order reverses. The span-first procedure cross-pairs these labels and creates two artificial disagreements. The article corrects this calculation without changing the frozen annotation files. This correction concerns repeat-annotation reliability; held-out detector counts remain 460 TP, 76 FP, and 63 FN.
 
 ### Detector-informed revised counts
