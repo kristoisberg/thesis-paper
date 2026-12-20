@@ -18,11 +18,11 @@ The exact-content sensitivity identifies byte-identical files by SHA-256. Modifi
 
 The primary evaluation retains the original annotations. The sensitivity analysis uses counts revised after inspecting detector disagreements. This process favours errors visible to the detector and can miss shared omissions. Only class-level counts were retained for this sensitivity analysis, limiting independent verification of individual annotation changes.
 
-Codebook refinement, class retention, and project partitioning were data-dependent. The codebook was developed across the \num{61} repositories before partitioning, so its rules could reflect cases from projects later assigned to the test set. The support rule used the complete annotation set, and the split was selected from \num{1000000} seeds using per-class occurrence balance. Project-disjoint assignment prevents file overlap, but the definitions, retained classes, and split composition remain adapted to the observed sample.
+Annotations from all \num{61} repositories informed the codebook, class selection, and partitioning (Section~\ref{sec:dataSplit}). The first author annotated these repositories and developed the detector prompts. This prior annotation work may have made the author familiar with code in projects later assigned to the test set. Prompt iteration used the training partition, and configuration selection used the validation partition.
 
 The initial file counts used an incomplete exclusion list for irrelevant generated files. Correcting those counts did not change the annotated sample or project partitions. All retained corpus flags belonged to the selected file frame. The held-out results describe the two reference spans outside the selected test files and their effect on agreement (Section~\ref{sec:rq1Agreement}).
 
-Model and prompt selection used one validation partition and one observed run per configuration. The selected configuration may therefore depend on that partition and execution.
+Model and prompt selection used one validation partition and one observed run per configuration. The selected configuration may therefore depend on that partition and execution. Reviewing the test disagreements revealed omitted and disputed annotations (Section~\ref{sec:detectionErrors}). The effect of reference errors on validation scores and configuration ranking is unknown.
 
 \subsection{External validity}
 
