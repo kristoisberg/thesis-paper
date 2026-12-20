@@ -39,7 +39,7 @@ Table~\ref{tab:toolDetections} shows that the aggregate result masks substantial
 \begin{table}[H]
     \centering
     \small
-    \caption{Occurrence-level agreement with the original reference spans at intersection over union \num{0.50}. True positives (TP), false positives (FP), and false negatives (FN) are one-to-one event-matching counts; true negatives are undefined for this localisation task. Reference projects are repositories with at least one original reference for the class. The final row pools all classes.}
+    \caption{Occurrence-level agreement with the original reference spans at intersection over union \num{0.50}. True-positive (TP), false-positive (FP), and false-negative (FN) counts come from one-to-one event matching. True negatives are undefined for this localisation task. Reference projects are repositories with at least one original reference for the class. The final row pools all classes.}
     \label{tab:toolDetections}
     \setlength{\tabcolsep}{4pt}
     \begin{tabular}{lrrrrrrr}
@@ -78,7 +78,7 @@ The disagreements in Table~\ref{tab:detectionErrors} cluster around local query 
         Keyless Entry & Fifteen of \num{30} false positives involved audit-log columns. We excluded these cases from the reference because the logs could legitimately refer to deleted rows. The prompt treated these columns like other references. One involved an ambiguous column name. The remaining \num{14} false positives included missing or disputed reference annotations. There was also one false negative. \\
         Fear of the Unknown & The \num{16} false negatives in generated-schema files involved defaults or sentinel values. The sole application/query false negative involved inserting what the annotator described as a zero timestamp into a non-nullable column to represent missing data, complicating the business logic. Of \num{24} false positives, \num{23} exposed omissions in the original reference and one suggested a refactoring rather than an occurrence. \\
         31 Flavors & One false negative involved a numeric \texttt{CHECK} range encoding categories. The single false positive inferred a fixed value set from a \texttt{status} column without supporting schema evidence. \\
-        Poor Man's Search Engine & Seven false negatives and two false positives resulted from grouping consecutive occurrences into one span. Two false positives used \texttt{LIKE} without wildcards, and one false negative placed \texttt{containsIgnoreCase} in an intermediate collection. \\
+        Poor Man's Search Engine & Seven false negatives and two false positives resulted from grouping consecutive occurrences into one span. Two false positives used \texttt{LIKE} without wildcards, and one missed occurrence used \texttt{containsIgnoreCase} in an intermediate collection. \\
         Rounding Errors & All three false negatives involved \texttt{DOUBLE} coefficients later used to calculate monetary winnings. The prompt gave \texttt{FLOAT} and \texttt{REAL} as examples of floating-point types. \\
         \hline
     \end{tabular}
@@ -138,7 +138,7 @@ The corpus frame contains \num{17988} selected file occurrences in \num{602} rep
     \centering
     \scriptsize
     \setlength{\tabcolsep}{2pt}
-    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files, and A denotes the \num{10762} application/query files. All covers the \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. For Fear of the Unknown (A), \num{16} flags came from \num{11} files in ten repositories. The two role counts overlap in two repositories. Repetition is flags per flagged file. Density counts recorded flags per 100 eligible files. Repository-equal density weights each eligible repository equally, including those with zero recorded flags. Each source role has \num{601} eligible repositories.}
+    \caption{Detector output in the identified \num{602}-repository corpus. G denotes the \num{7226} generated-schema files, and A denotes the \num{10762} application/query files. All covers the \num{17988} relevant file occurrences. Repository coverage and file breadth give counts followed by percentages in parentheses. For Fear of the Unknown (A), \num{16} flags came from \num{11} files in ten repositories. Two repositories had flags in both roles. Repetition is flags per flagged file. Density counts recorded flags per 100 eligible files. Repository-equal density weights each eligible repository equally, including those with zero recorded flags. Each source role has \num{601} eligible repositories.}
     \label{tab:corpusFlags}
     \begin{tabular}{lrrrrr}
         \hline
@@ -226,7 +226,7 @@ For Poor Man's Search Engine, the \texttt{like(} category accounted for \num{273
 \begin{table}[H]
     \centering
     \small
-    \caption{Exploratory source-fragment categories among detector flags for two query antipatterns. Categories use precedence-ordered string or regular-expression matches over detector-returned code fragments. Shares use each class's total flag count as denominator. Percentages may not sum to 100 due to rounding.}
+    \caption{Exploratory source-fragment categories among detector flags for two query antipatterns. Categories use precedence-ordered string or regular-expression matches over detector-returned code fragments. Shares use each class's total flag count as the denominator. Percentages may not sum to 100 due to rounding.}
     \label{tab:apiManifestations}
     \begin{tabular}{p{2.2cm}p{5.3cm}rr}
         \hline

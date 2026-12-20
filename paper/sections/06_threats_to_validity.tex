@@ -12,7 +12,7 @@ The primary matching rule treats class-labelled line spans as events and matches
 
 The corpus measures use role-eligible files as denominators. The substring filter can admit application files unrelated to jOOQ. Even files that use jOOQ may contain no eligible projection or search predicate. The exploratory categories classify returned fragments without resolving call targets. Estimating antipattern prevalence or API risk would require an independent audit with API-opportunity denominators.
 
-The exact-content sensitivity identifies byte-identical files by SHA-256. Modified clones can still receive repeated weight, and repositories may share related code whose bytes differ. The unchanged exact-content results bound the effect of exact copies alone.
+The exact-content analysis identifies byte-identical files by SHA-256. The similar flag distributions suggest that exact copies had little effect. Modified clones and other shared code with different bytes can still receive repeated weight.
 
 \subsection{Internal validity}
 
@@ -36,7 +36,7 @@ The corpus includes all \num{61} sampled repositories and is therefore not an in
 
 The held-out reference is imbalanced across classes and projects. As Table~\ref{tab:trainingTestValidationSplit} shows, Implicit Columns accounts for \num{270} of the \num{523} reference occurrences and has the greatest influence on the micro aggregate. Several classes have support in only one to five test repositories, making their estimates sensitive to individual projects.
 
-The bootstrap resamples whole projects, keeping each project's annotations and predictions together. Its ranges describe sensitivity to the composition of the selected 20 test projects. Because class counts informed the selection of this partition, the ranges should not be interpreted as population confidence intervals. They also do not measure variation between repeated detector runs. Some rare classes occur in few test projects. Resamples can omit those projects, leaving some metrics undefined. Resampling cannot increase the number of independent projects supporting a class. The configuration comparison is likewise descriptive because each model-prompt pair was observed once on one validation partition. The intersection-over-union analysis tests only the span threshold. These results bound conclusions about class and configuration differences to the observed partitions and executions.
+The bootstrap resamples whole projects, keeping their annotations and predictions together. Its ranges describe how agreement varies with the composition of the selected 20 test projects. Because class counts informed partition selection, the ranges apply to that split. Variation between runs remains unmeasured. When resamples omit the few projects supporting a rare class, some metrics are undefined. Resampling cannot increase the number of independent projects supporting a class. The configuration comparison is descriptive because each model-prompt pair ran once on one validation partition. The intersection-over-union analysis varies only the span threshold. These results support conclusions about the observed partitions and runs.
 
 \subsection{Reliability validity}
 
@@ -46,6 +46,6 @@ File-level completion records were not retained for the corpus run, so unsuccess
 
 We did not record the number of truncated requests. The character budget approximates the model's token limits, and missing source or key context could affect detections. The effect of the preprocessing differences on agreement and flag counts is unknown (Section~\ref{sec:experimentsQuantitative}).
 
-The detector was run once on the held-out partition and once on the corpus, leaving run-to-run variance unmeasured. The eight groups with differing events across byte-identical files lack verified identical requests, so their outputs cannot isolate the cause of disagreement or estimate run-to-run variance. The hosted model and gateway can also change, so reproduction depends on continued service access as well as preserved local artefacts.
+The detector was run once on the held-out partition and once on the corpus, leaving run-to-run variance unmeasured. We could not verify that requests were identical for the eight groups of byte-identical files with differing events. Their outputs cannot isolate the cause of disagreement or estimate run-to-run variance. The hosted model and gateway can also change, so reproduction depends on continued service access as well as preserved local artefacts.
 
 Incomplete request and provider records limit exact replay. The \href{https://github.com/kristoisberg/thesis-paper/blob/85ee1fe0ac7e83a0adcb18a4940c3c4935c10c52/analysis/README.md\#frozen-snapshots-and-preserved-outputs}{replication guide} lists the preserved inputs and outputs for recomputing the results. The \href{https://github.com/kristoisberg/thesis-paper/blob/85ee1fe0ac7e83a0adcb18a4940c3c4935c10c52/analysis/corpus_source_manifest.csv}{source-file manifest} records the selected files and their content hashes.
