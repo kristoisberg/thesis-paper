@@ -109,7 +109,9 @@ Prompt development began with broad class instructions that left more of each de
 
 For Poor Man's Search Engine, the annotation tree covered \texttt{LIKE}/\texttt{ILIKE} and substring conditions in \texttt{SELECT} statements' \texttt{WHERE} clauses. The prompt covered search conditions in any clause and included regular expressions, a variant absent from the annotated sample. Both included unresolved wildcard inputs conservatively.
 
-For query-level Fear of the Unknown, the prompt required evidence of column nullability in the target file. For Keyless Entry, the schema prompt required a reference to another table with a suitable primary key in the supplied key definitions.
+For query-level Fear of the Unknown, the prompt required evidence of column nullability in the target file.
+
+The Keyless Entry annotation rule included self-references and accepted suitable primary or unique keys. The schema prompt described references to another table and required a suitable primary key in the supplied key definitions. The seven explicitly annotated self-references in validation came from one repository. The selected configuration matched six of them and also matched an annotated self-reference in the held-out test set.
 
 The validation set lacked Keyless Entry cases involving unique keys other than primary keys and 31 Flavors cases with ranges encoding discrete business categories. Validation therefore did not expose the restriction to primary keys or the overly broad exclusion of range comparisons in the prompts.
 

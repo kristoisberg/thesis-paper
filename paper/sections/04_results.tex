@@ -86,7 +86,7 @@ Four mechanisms dominated: all-column \texttt{returning()} calls, keyless audit 
 
 After the detector-informed review, the revised counts were \num{512} true positives, \num{24} false positives, and \num{51} false negatives, corresponding to \num{563} reference events. These counts yield micro precision \num{0.96}, recall \num{0.91}, and F1 \num{0.93}. Table~\ref{tab:revisedClassCounts} shows the four classes whose counts changed after we reviewed the reference annotations.
 
-The review identified five ID Required span corrections, four invalid references, and seven missing references. For Keyless Entry, nine disputed username cases were resolved in the detector's favour even though the target username lacked a primary or unique constraint \nobreakcite[Sec.~8.1.2]{isberg2026thesis}. These decisions make the revised counts an optimistic sensitivity analysis.
+The review identified five ID Required span corrections, four invalid references, and seven missing references. For Keyless Entry, we resolved nine disputed username cases in the detector's favour. The referenced usernames lacked a primary or unique constraint. The thesis also describes four missing Keyless Entry annotations and one correction to a reference line range that allowed a previously unmatched flag and annotation to count as a match \nobreakcite[Sec.~8.1.2]{isberg2026thesis}. These decisions make the revised counts an optimistic sensitivity analysis. Counting the nine username flags as false positives in the revised totals would give a Keyless Entry F1 of \num{0.76} and a pooled micro F1 of \num{0.92}.
 
 \begin{table}[H]
     \centering
